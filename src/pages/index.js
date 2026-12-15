@@ -7,7 +7,8 @@ import { notesInSection, noteLang } from "../components/note-html.cjs";
 import content from "../../content/site/home.json";
 
 /* ------------------------------------------------------------------ */
-/*  Bio, availability, the product on show and the tech posts. Copy    */
+/*  Bio, availability, a "+++" that unfolds the longer about-me, the   */
+/*  product on show and the tech posts. Copy                           */
 /*  lives in content/site/home.json ("Site copy" -> "Home page" in the */
 /*  CMS); the posts are the notes whose section is Tech; the product   */
 /*  is every project placed on "home", handed in by gatsby-node.js.    */
@@ -46,6 +47,7 @@ const IndexPage = ({ data, pageContext }) => {
   const [lang] = useNotesLang({ inUrl: false });
 
   const projects = pageContext.projects || [];
+  const about = (content.about || []).filter((block) => block.title && block.text);
   const posts = notesInSection(data.allMarkdownRemark.nodes, "tech");
 
   return (
@@ -61,6 +63,27 @@ const IndexPage = ({ data, pageContext }) => {
             <span className="status-dot" aria-hidden="true" />
             {content.availability}
           </p>
+        ) : null}
+        {about.length > 0 || content.signoff ? (
+          <details className="home-more">
+            <summary aria-label="More about me">
+              <span className="home-more-closed" aria-hidden="true">+++</span>
+              <span className="home-more-open" aria-hidden="true">−−−</span>
+            </summary>
+            {about.map(({ title, text }) => (
+              <div className="home-more-block" key={title}>
+                <h2 className="home-more-title">+ {title}</h2>
+                <p>
+                  <Inline text={text} />
+                </p>
+              </div>
+            ))}
+            {content.signoff ? (
+              <p className="home-more-signoff">
+                <Inline text={content.signoff} />
+              </p>
+            ) : null}
+          </details>
         ) : null}
       </section>
 

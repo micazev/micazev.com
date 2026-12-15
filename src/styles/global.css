@@ -456,6 +456,53 @@ body:has(.home-page) {
   margin-top: var(--space-xl);
 }
 
+/* The "+++" under the bio: a native <details>, so it opens without JS
+   and with the keyboard. The marker is swapped for our own glyphs. */
+.home-more {
+  margin-top: var(--space-md);
+}
+.home-more summary {
+  display: block;
+  width: max-content;
+  margin: 0 auto;
+  padding: 4px 12px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  color: var(--ink-faint);
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.15s ease;
+}
+.home-more summary::-webkit-details-marker {
+  display: none;
+}
+.home-more summary:hover,
+.home-more summary:focus-visible {
+  color: var(--ink);
+}
+.home-more .home-more-open,
+.home-more[open] .home-more-closed {
+  display: none;
+}
+.home-more[open] .home-more-open {
+  display: inline;
+}
+.home-more-block {
+  margin-top: var(--space-md);
+}
+.home-more-title {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-faint);
+  margin-bottom: 6px;
+}
+.home-bio .home-more-signoff {
+  margin-top: var(--space-md);
+  color: var(--ink);
+}
+
 .home-label {
   font-family: var(--font-mono);
   font-size: 12px;
