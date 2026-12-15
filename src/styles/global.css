@@ -456,29 +456,31 @@ body:has(.home-page) {
   margin-top: var(--space-xl);
 }
 
-/* The "+++" under the bio: a native <details>, so it opens without JS
-   and with the keyboard. The marker is swapped for our own glyphs. */
+/* "more about me" under the bio: a native <details>, so it opens without
+   JS and with the keyboard; each block inside is one too. The default
+   markers are swapped for our own. */
 .home-more {
   margin-top: var(--space-md);
 }
 .home-more summary {
+  cursor: pointer;
+  list-style: none;
+}
+.home-more summary::-webkit-details-marker {
+  display: none;
+}
+.home-more > summary {
   display: block;
   width: max-content;
   margin: 0 auto;
   padding: 4px 12px;
   font-family: var(--font-mono);
-  font-size: 14px;
-  letter-spacing: 0.2em;
+  font-size: 12px;
   color: var(--ink-faint);
-  cursor: pointer;
-  list-style: none;
   transition: color 0.15s ease;
 }
-.home-more summary::-webkit-details-marker {
-  display: none;
-}
-.home-more summary:hover,
-.home-more summary:focus-visible {
+.home-more > summary:hover,
+.home-more > summary:focus-visible {
   color: var(--ink);
 }
 .home-more .home-more-open,
@@ -489,14 +491,31 @@ body:has(.home-page) {
   display: inline;
 }
 .home-more-block {
-  margin-top: var(--space-md);
+  margin-top: var(--space-sm);
+}
+.home-more-block > summary {
+  width: max-content;
 }
 .home-more-title {
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 400;
   color: var(--ink-faint);
-  margin-bottom: 6px;
+  transition: color 0.15s ease;
+}
+.home-more-title::before {
+  content: "+ ";
+}
+.home-more-block[open] .home-more-title::before {
+  content: "− ";
+}
+.home-more-block > summary:hover .home-more-title,
+.home-more-block > summary:focus-visible .home-more-title,
+.home-more-block[open] .home-more-title {
+  color: var(--ink);
+}
+.home-more-block p {
+  margin-top: 6px;
 }
 .home-bio .home-more-signoff {
   margin-top: var(--space-md);

@@ -286,16 +286,16 @@ collections:
           - { name: bio, label: Bio, widget: text, hint: "One paragraph. **bold** and [link text](https://…) work." }
           - { name: availability, label: Availability, widget: string, required: false, hint: "Next to the green dot" }
           - name: about
-            label: About me (behind +++)
+            label: About me (behind "more about me")
             label_singular: Block
             widget: list
             required: false
             summary: "{{fields.title}}"
-            hint: "Unfolds from the +++ under the bio, in this order."
+            hint: "Unfolds from \"more about me\" under the bio, in this order; each block opens on its own."
             fields:
               - { name: title, label: Title, widget: string }
-              - { name: text, label: Text, widget: text, hint: "One paragraph. **bold** and [link text](https://…) work." }
-          - { name: signoff, label: Sign-off, widget: string, required: false, hint: "Last line inside the +++. **bold** and [links](https://…) work." }
+              - { name: text, label: Text, widget: text, hint: "One paragraph. ***bold italic***, **bold** and [link text](https://…) work." }
+          - { name: signoff, label: Sign-off, widget: string, required: false, hint: "Last line inside \"more about me\". **bold** and [links](https://…) work." }
           - name: contact
             label: Footer contact
             widget: object

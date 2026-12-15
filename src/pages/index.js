@@ -7,7 +7,7 @@ import { notesInSection, noteLang } from "../components/note-html.cjs";
 import content from "../../content/site/home.json";
 
 /* ------------------------------------------------------------------ */
-/*  Bio, availability, a "+++" that unfolds the longer about-me, the   */
+/*  Bio, availability, a "more about me" that unfolds the about-me,    */
 /*  product on show and the tech posts. Copy                           */
 /*  lives in content/site/home.json ("Site copy" -> "Home page" in the */
 /*  CMS); the posts are the notes whose section is Tech; the product   */
@@ -17,18 +17,23 @@ import content from "../../content/site/home.json";
 const displayHost = (href) =>
   href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
-// The bio is one line of text with **bold** and [links](https://…), the
-// only two marks it needs, so the CMS field can stay a plain string.
-const INLINE = /\*\*(.+?)\*\*|\[(.+?)\]\((.+?)\)/g;
+// The bio is one line of text with ***bold italic***, **bold** and
+// [links](https://…), the only marks it needs, so the CMS field can stay
+// a plain string.
+const INLINE = /\*\*\*(.+?)\*\*\*|\*\*(.+?)\*\*|\[(.+?)\]\((.+?)\)/g;
 
 const Inline = ({ text }) => {
   const parts = [];
   let last = 0;
   for (const match of text.matchAll(INLINE)) {
     if (match.index > last) parts.push(text.slice(last, match.index));
-    const [, bold, label, href] = match;
+    const [, boldItalic, bold, label, href] = match;
     parts.push(
-      bold ? (
+      boldItalic ? (
+        <strong key={match.index}>
+          <em>{boldItalic}</em>
+        </strong>
+      ) : bold ? (
         <strong key={match.index}>{bold}</strong>
       ) : (
         <a key={match.index} href={href} target="_blank" rel="noreferrer">
@@ -66,17 +71,21 @@ const IndexPage = ({ data, pageContext }) => {
         ) : null}
         {about.length > 0 || content.signoff ? (
           <details className="home-more">
-            <summary aria-label="More about me">
-              <span className="home-more-closed" aria-hidden="true">+++</span>
-              <span className="home-more-open" aria-hidden="true">−−−</span>
+            <summary>
+              <span className="home-more-closed">more about me ↓</span>
+              <span className="home-more-open">less ↑</span>
             </summary>
+            {/* Each block folds on its own too, so the titles read as a
+                teaser list; the + in front turns into − when it's open. */}
             {about.map(({ title, text }) => (
-              <div className="home-more-block" key={title}>
-                <h2 className="home-more-title">+ {title}</h2>
+              <details className="home-more-block" key={title}>
+                <summary>
+                  <h2 className="home-more-title">{title}</h2>
+                </summary>
                 <p>
                   <Inline text={text} />
                 </p>
-              </div>
+              </details>
             ))}
             {content.signoff ? (
               <p className="home-more-signoff">
