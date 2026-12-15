@@ -14,25 +14,16 @@ import { handle, name, contact } from "../data/site";
 /*  the moment either height changes.                                  */
 /* ------------------------------------------------------------------ */
 
-// partiallyActive so a single project page keeps "projects" lit.
-const NavLink = ({ to, children }) => (
-  <Link to={to} activeClassName="is-active" partiallyActive>
-    {children}
-  </Link>
-);
-
 // .site-bar runs on the same column as the page under it, so the handle,
 // the menu and the footer links line up with the text.
-// /notes/ and /yoga/ still build; they're just not linked from the header.
+// /notes/ and /yoga/ still build; they're just not linked from the header,
+// which is down to the handle now that /projects is gone.
 export const Header = () => (
   <header className="site-header">
     <div className="site-bar">
       <Link className="site-handle" to="/" aria-label={`${handle} — ${name}`}>
         {handle}
       </Link>
-      <nav className="site-nav" aria-label="Sections">
-        <NavLink to="/projects/">projects</NavLink>
-      </nav>
     </div>
   </header>
 );

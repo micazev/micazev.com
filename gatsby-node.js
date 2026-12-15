@@ -81,17 +81,11 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
     isPermanent: true,
   });
 
-  // /tech became /projects; its posts are on the home page now.
-  createRedirect({
-    fromPath: "/tech",
-    toPath: "/projects/",
-    isPermanent: true,
-  });
-  createRedirect({
-    fromPath: "/tech/",
-    toPath: "/projects/",
-    isPermanent: true,
-  });
+  // /tech became /projects, which is gone too; its posts and product are
+  // on the home page now.
+  for (const fromPath of ["/tech", "/tech/", "/projects", "/projects/"]) {
+    createRedirect({ fromPath, toPath: "/", isPermanent: false });
+  }
 
   // Entries ticked Draft in the CMS get no page; the lists skip them too.
   const result = await graphql(`
@@ -184,13 +178,13 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
   });
 };
 
-// The home page and /projects are files in src/pages; hand each the projects
-// from content/projects it shows as page context, read here so the site
-// still builds without that folder. The home takes placement "home",
-// /projects every other placement but "hidden".
+// The home page is a file in src/pages; hand it the projects from
+// content/projects placed on "home" as page context, read here so the site
+// still builds without that folder. /projects was taken down: projects
+// with any other placement stay in the CMS but show nowhere until a page
+// for them comes back (add its path here).
 const PROJECT_PAGES = {
   "/": (project) => project.placement === "home",
-  "/projects/": (project) => !["home", "hidden"].includes(project.placement),
 };
 
 exports.onCreatePage = ({ page, actions, reporter }) => {

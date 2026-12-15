@@ -7,7 +7,7 @@ import { notesInSection, noteLang } from "../components/note-html.cjs";
 import content from "../../content/site/home.json";
 
 /* ------------------------------------------------------------------ */
-/*  Bio, availability, the tech posts and the product on show. Copy    */
+/*  Bio, availability, the product on show and the tech posts. Copy    */
 /*  lives in content/site/home.json ("Site copy" -> "Home page" in the */
 /*  CMS); the posts are the notes whose section is Tech; the product   */
 /*  is every project placed on "home", handed in by gatsby-node.js.    */
@@ -64,40 +64,8 @@ const IndexPage = ({ data, pageContext }) => {
         ) : null}
       </section>
 
-      {posts.length > 0 ? (
-        <section className="home-section reveal" style={{ animationDelay: "60ms" }}>
-          <h2 className="home-label">posts</h2>
-          <ul className="home-list">
-            {posts.map((post) => {
-              const { slug, tags, titles } = post;
-
-              // Same resolution /notes uses, so the title you click is the
-              // title and language you land on.
-              const shown = noteLang(post.langs, lang);
-              const tag = tags && tags[0];
-              return (
-                <li key={slug}>
-                  <Link
-                    className="home-row"
-                    to={withLang(`/notes/${slug}/`, lang)}
-                    lang={copy[shown].htmlLang}
-                  >
-                    <span className="home-row-title">{titles[shown]}</span>
-                    {tag ? (
-                      <span className="home-row-meta">
-                        {(tagLabels[tag] && tagLabels[tag][lang]) || tag}
-                      </span>
-                    ) : null}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      ) : null}
-
       {projects.length > 0 ? (
-        <section className="home-section reveal" style={{ animationDelay: "120ms" }}>
+        <section className="home-section reveal" style={{ animationDelay: "60ms" }}>
           <h2 className="home-label">products</h2>
           <div className="home-list">
             {projects.map((project) => (
@@ -133,6 +101,38 @@ const IndexPage = ({ data, pageContext }) => {
           </div>
         </section>
       ) : null}
+      {posts.length > 0 ? (
+        <section className="home-section reveal" style={{ animationDelay: "120ms" }}>
+          <h2 className="home-label">thoughts</h2>
+          <ul className="home-list">
+            {posts.map((post) => {
+              const { slug, tags, titles } = post;
+
+              // Same resolution /notes uses, so the title you click is the
+              // title and language you land on.
+              const shown = noteLang(post.langs, lang);
+              const tag = tags && tags[0];
+              return (
+                <li key={slug}>
+                  <Link
+                    className="home-row"
+                    to={withLang(`/notes/${slug}/`, lang)}
+                    lang={copy[shown].htmlLang}
+                  >
+                    <span className="home-row-title">{titles[shown]}</span>
+                    {tag ? (
+                      <span className="home-row-meta">
+                        {(tagLabels[tag] && tagLabels[tag][lang]) || tag}
+                      </span>
+                    ) : null}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ) : null}
+
     </div>
   );
 };
@@ -144,7 +144,7 @@ export const Head = () => (
     <title>Michelle Azevedo</title>
     <meta
       name="description"
-      content="Michelle Azevedo — product engineer working on applied AI, based in Ho Chi Minh City. Building Análise Matrícula."
+      content="Michelle Azevedo (Mica) — software engineer and tech freelancer into cryptography, security, automation and urbanism. Based in Ho Chi Minh City."
     />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
   </>
