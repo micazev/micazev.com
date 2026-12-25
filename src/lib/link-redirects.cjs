@@ -1,8 +1,8 @@
-// Sites whose own domain is not live yet. A link to one of these hosts, in a
-// note, page or project, is sent to where the site runs for now, keeping the
-// path. Drop the entry once the domain points at the site.
+// Domains that are no longer ours. A link to one of these hosts, in a note,
+// page or project, is sent to the address on the right. The old path is
+// dropped, because it means nothing on the new site.
 const REDIRECTS = {
-  "leilaonomapa.com": "https://leilaonomapa-production.up.railway.app",
+  "leilaonomapa.com": "https://moradiah.com",
 };
 
 function redirectUrl(url) {
@@ -13,9 +13,7 @@ function redirectUrl(url) {
     return url;
   }
   if (!/^https?:$/.test(parsed.protocol)) return url;
-  const target = REDIRECTS[parsed.hostname.replace(/^www\./, "")];
-  if (!target) return url;
-  return target + parsed.pathname + parsed.search + parsed.hash;
+  return REDIRECTS[parsed.hostname.replace(/^www\./, "")] || url;
 }
 
 module.exports = { redirectUrl };
