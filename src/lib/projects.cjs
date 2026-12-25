@@ -1,7 +1,8 @@
 // Projects are one JSON file each in content/projects/<slug>.json, written
 // by the "Projects" collection in the CMS. Their screenshots sit in
 // content/projects/images/. Each one's placement decides where it shows:
-// the home page, or one of the sections of /projects.
+// the products or the projects list on the home page, or one of the
+// sections of /projects.
 //
 // Nothing under content/ is served as is, so the build copies each
 // screenshot to /projects/<slug>.<ext>, a name that is safe in a URL
@@ -13,7 +14,7 @@ const { redirectUrl } = require("./link-redirects.cjs");
 
 const SLUG = /^[a-z0-9][a-z0-9-]*$/;
 
-const PLACEMENTS = ["home", "featured", "exploration", "building", "hidden"];
+const PLACEMENTS = ["home", "work", "featured", "exploration", "building", "hidden"];
 
 // The mini case study on a featured project, in reading order. Blocks left
 // empty in the CMS are dropped.

@@ -1012,6 +1012,13 @@ body:has(.notes-page) {
   border-radius: 4px;
 }
 
+.note-body video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
 /* gatsby-remark-images wraps each image in a sized span and positions the
    <img> absolutely inside it, so the spacing goes on the wrapper. */
 .note-body .gatsby-resp-image-wrapper {

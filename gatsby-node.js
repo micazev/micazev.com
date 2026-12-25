@@ -7,6 +7,7 @@ const {
   publishEbooks,
 } = require("./src/lib/ebooks.cjs");
 const { loadProjects, imageUrl, publishProjects } = require("./src/lib/projects.cjs");
+const { publishPageMedia } = require("./src/lib/page-media.cjs");
 
 const CONTENT = path.join(__dirname, "content");
 
@@ -18,6 +19,7 @@ const RESERVED = new Set([
   "projects",
   "yoga",
   "ebooks",
+  "media",
   "api",
   "admin",
   "404",
@@ -179,12 +181,13 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
 };
 
 // The home page is a file in src/pages; hand it the projects from
-// content/projects placed on "home" as page context, read here so the site
-// still builds without that folder. /projects was taken down: projects
+// content/projects placed on "home" (products) or "work" (projects) as page
+// context, read here so the site still builds without that folder. /projects
+// was taken down: projects
 // with any other placement stay in the CMS but show nowhere until a page
 // for them comes back (add its path here).
 const PROJECT_PAGES = {
-  "/": (project) => project.placement === "home",
+  "/": (project) => ["home", "work"].includes(project.placement),
 };
 
 exports.onCreatePage = ({ page, actions, reporter }) => {
@@ -206,6 +209,7 @@ exports.onPostBuild = ({ reporter }) => {
     path.join(__dirname, "public"),
   );
   publishProjects(loadProjects(CONTENT), path.join(__dirname, "public"));
+  publishPageMedia(CONTENT, path.join(__dirname, "public"));
 };
 
 // gatsby develop serves public/ too, so publish there on start; restart
@@ -217,4 +221,5 @@ exports.onCreateDevServer = ({ reporter }) => {
     path.join(__dirname, "public"),
   );
   publishProjects(loadProjects(CONTENT), path.join(__dirname, "public"));
+  publishPageMedia(CONTENT, path.join(__dirname, "public"));
 };

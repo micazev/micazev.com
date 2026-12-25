@@ -141,7 +141,7 @@ collections:
   - name: pages
     label: Pages
     label_singular: Page
-    description: Standalone pages at micazev.com/<slug>/. notes, tech, projects, yoga and admin are taken.
+    description: Standalone pages at micazev.com/<slug>/. notes, tech, projects, yoga, media and admin are taken.
     folder: pages
     extension: md
     format: frontmatter
@@ -150,7 +150,7 @@ collections:
     slug:
       template: "{{title}}"
       editable: [create]
-      pattern: ["^(?!(notes|notas|tech|projects|yoga|ebooks|api|admin|404)$)[a-z0-9-]+$", "Lowercase letters, numbers and dashes; not notes, tech, projects, yoga or admin."]
+      pattern: ["^(?!(notes|notas|tech|projects|yoga|ebooks|media|api|admin|404)$)[a-z0-9-]+$", "Lowercase letters, numbers and dashes; not notes, tech, projects, yoga or admin."]
     media_folder: images
     public_folder: images
     preview_path: /{{slug}}/
@@ -215,7 +215,7 @@ collections:
   - name: projects
     label: Projects
     label_singular: Project
-    description: The product on the home page. Other placements are kept for a future /projects page and show nowhere for now.
+    description: The products and projects lists on the home page. Other placements are kept for a future /projects page and show nowhere for now.
     folder: projects
     extension: json
     format: json
@@ -235,14 +235,15 @@ collections:
         label: Placement
         widget: select
         default: featured
-        hint: "Where it shows. Home is the products list on the home page; the others are kept for a /projects page that is offline for now."
+        hint: "Where it shows. Products and Projects are the two lists on the home page; the others are kept for a /projects page that is offline for now."
         options:
           - { label: Home page (products), value: home }
+          - { label: Home page (projects), value: work }
           - { label: Featured, value: featured }
           - { label: Exploration, value: exploration }
           - { label: In progress, value: building }
           - { label: Hidden, value: hidden }
-      - { name: href, label: URL, widget: string, required: false, hint: "e.g. https://moradiah.com" }
+      - { name: href, label: URL, widget: string, required: false, hint: "e.g. https://moradiah.com, or /oracle-cloud-bots/ for a page on this site" }
       - { name: summary, label: One-line description, widget: string, required: false, hint: "Next to the name, e.g. AI analysis of Brazilian property registry documents (OCR, multi-LLM, evals)" }
       - { name: client, label: Client work, widget: boolean, default: false, required: false, hint: "Adds a client work label next to the name." }
       - { name: order, label: Order, widget: number, value_type: int, required: false, hint: "1 shows first. Projects without a number go last." }

@@ -8,10 +8,11 @@ import content from "../../content/site/home.json";
 
 /* ------------------------------------------------------------------ */
 /*  Bio, availability, a "more about me" that unfolds the about-me,    */
-/*  product on show and the tech posts. Copy                           */
+/*  product on show, past projects and the tech posts. Copy            */
 /*  lives in content/site/home.json ("Site copy" -> "Home page" in the */
 /*  CMS); the posts are the notes whose section is Tech; the product   */
-/*  is every project placed on "home", handed in by gatsby-node.js.    */
+/*  is every project placed on "home" and the projects list every one  */
+/*  placed on "work", both handed in by gatsby-node.js.                */
 /* ------------------------------------------------------------------ */
 
 const displayHost = (href) =>
@@ -47,11 +48,35 @@ const Inline = ({ text }) => {
   return parts;
 };
 
+// A project's address is its page on this site (/oracle-cloud-bots/) or a
+// site of its own; without one the row is plain text.
+const ProjectRow = ({ project, lang }) => {
+  const row = (
+    <>
+      <span className="home-row-title">{project.name}</span>
+      {project.summary ? (
+        <span className="building-summary">{project.summary}</span>
+      ) : null}
+    </>
+  );
+  if (!project.href) return <div className="home-row">{row}</div>;
+  return project.href.startsWith("/") ? (
+    <Link className="home-row" to={withLang(project.href, lang)}>
+      {row}
+    </Link>
+  ) : (
+    <a className="home-row" href={project.href} target="_blank" rel="noreferrer">
+      {row}
+    </a>
+  );
+};
+
 const IndexPage = ({ data, pageContext }) => {
   // No language toggle here; it follows whatever /notes was left on.
   const [lang] = useNotesLang({ inUrl: false });
 
-  const projects = pageContext.projects || [];
+  const projects = (pageContext.projects || []).filter((p) => p.placement === "home");
+  const work = (pageContext.projects || []).filter((p) => p.placement === "work");
   const about = (content.about || []).filter((block) => block.title && block.text);
   const posts = notesInSection(data.allMarkdownRemark.nodes, "tech");
 
@@ -131,6 +156,18 @@ const IndexPage = ({ data, pageContext }) => {
               </article>
             ))}
           </div>
+        </section>
+      ) : null}
+      {work.length > 0 ? (
+        <section className="home-section reveal" style={{ animationDelay: "90ms" }}>
+          <h2 className="home-label">projects</h2>
+          <ul className="home-list">
+            {work.map((project) => (
+              <li key={project.slug}>
+                <ProjectRow project={project} lang={lang} />
+              </li>
+            ))}
+          </ul>
         </section>
       ) : null}
       {posts.length > 0 ? (

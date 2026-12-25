@@ -70,3 +70,12 @@ test("loadProjects reads placement, defaulting to featured, and keeps only fille
     { key: "result", text: "Shipped" },
   ]);
 });
+
+test("loadProjects keeps a project on the home projects list with its page address", () => {
+  const root = fixture([["bots", { name: "Bots", placement: "work", href: "/bots/", summary: "Four bots" }]]);
+  const warnings = [];
+  const [bots] = loadProjects(root, (m) => warnings.push(m));
+  assert.equal(bots.placement, "work");
+  assert.equal(bots.href, "/bots/");
+  assert.deepEqual(warnings, []);
+});
