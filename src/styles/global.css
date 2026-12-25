@@ -1012,6 +1012,17 @@ body:has(.notes-page) {
   border-radius: 4px;
 }
 
+/* A clip written as raw HTML in a CMS page sits like an image. */
+.note-body video {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  margin-block: 1.4em;
+  border-radius: 4px;
+  background: var(--ink);
+}
+
 /* gatsby-remark-images wraps each image in a sized span and positions the
    <img> absolutely inside it, so the spacing goes on the wrapper. */
 .note-body .gatsby-resp-image-wrapper {
