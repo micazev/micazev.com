@@ -1,6 +1,8 @@
 import * as React from "react";
 import { Link } from "gatsby";
 
+import { noteLang } from "./note-html.cjs";
+
 export const copy = {
   en: {
     title: "notes",
@@ -9,6 +11,9 @@ export const copy = {
     htmlLang: "en",
     back: "All notes",
     all: "all",
+    prev: "previous",
+    next: "next",
+    more: "Previous and next",
     filterLabel: "Filter notes by tag",
     untranslated: "This note is only in Portuguese for now.",
   },
@@ -19,6 +24,9 @@ export const copy = {
     htmlLang: "pt-BR",
     back: "Todas as notas",
     all: "todas",
+    prev: "anterior",
+    next: "próximo",
+    more: "Anterior e próximo",
     filterLabel: "Filtrar notas por tag",
     untranslated: "Esta nota ainda só está em inglês.",
   },
@@ -176,17 +184,42 @@ export const NotesIndexHeader = ({ lang, setLanguage }) => {
 };
 
 // A note links back to the page that lists it: /notes/, /yoga/, or the
-// home page for tech posts.
+// list of posts on the home page for tech ones. A project's page passes
+// section "projects" for the list of projects there.
 export const NoteBackRow = ({ lang, setLanguage, section = "notes" }) => {
   const t = copy[lang];
-  const to = section === "tech" ? "/" : `/${section}/`;
-  const label = section === "notes" ? t.back : section === "tech" ? "home" : section;
+  const home = { tech: "thoughts", projects: "projects" }[section];
+  const label = section === "notes" ? t.back : home || section;
   return (
     <div className="notes-title-row">
-      <Link className="note-back" to={withLang(to, lang)}>
+      <Link className="note-back" to={home ? `/#${home}` : withLang(`/${section}/`, lang)}>
         ← {label}
       </Link>
-      <LangToggle lang={lang} setLanguage={setLanguage} />
+      {setLanguage ? <LangToggle lang={lang} setLanguage={setLanguage} /> : null}
     </div>
+  );
+};
+
+// Previous and next at the end of a project or a post; nothing when it is
+// the only one in its list.
+export const PrevNext = ({ prev, next, lang }) => {
+  if (!prev && !next) return null;
+  const t = copy[lang];
+  const link = (entry, label, side) => {
+    const shown = noteLang(entry.langs, lang);
+    return (
+      <Link className={`prev-next-link is-${side}`} to={withLang(entry.path, lang)} rel={side}>
+        <span className="prev-next-label">{label}</span>
+        <span className="prev-next-title" lang={copy[shown].htmlLang}>
+          {entry.titles[shown]}
+        </span>
+      </Link>
+    );
+  };
+  return (
+    <nav className="prev-next" aria-label={t.more}>
+      {prev ? link(prev, `← ${t.prev}`, "prev") : null}
+      {next ? link(next, `${t.next} →`, "next") : null}
+    </nav>
   );
 };

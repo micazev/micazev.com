@@ -5,11 +5,12 @@ import {
   useNotesLang,
   NotesShell,
   NoteBackRow,
+  PrevNext,
   copy,
 } from "../components/notes";
 import { groupTranslations, noteLang } from "../components/note-html.cjs";
 
-const NotePage = ({ data }) => {
+const NotePage = ({ data, pageContext }) => {
   const [lang, setLanguage] = useNotesLang();
   const [note] = groupTranslations(data.allMarkdownRemark.nodes);
 
@@ -43,6 +44,8 @@ const NotePage = ({ data }) => {
           lang={copy[shown].htmlLang}
           dangerouslySetInnerHTML={{ __html: body }}
         />
+
+        <PrevNext prev={pageContext.prev} next={pageContext.next} lang={lang} />
       </article>
     </NotesShell>
   );

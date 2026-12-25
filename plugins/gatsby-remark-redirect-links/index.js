@@ -1,5 +1,5 @@
-// Points markdown links at a site's temporary address while its domain is not
-// live (src/lib/link-redirects.cjs), so notes can keep the real domain.
+// Sends markdown links to a domain that is no longer ours to its replacement
+// (src/lib/link-redirects.cjs), so an old link in a note can't go out live.
 
 const { redirectUrl } = require("../../src/lib/link-redirects.cjs");
 

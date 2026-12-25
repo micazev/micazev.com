@@ -123,7 +123,7 @@ body {
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 16px;
   font-size: 13px;
   flex-shrink: 0;
 }
@@ -453,6 +453,7 @@ body:has(.home-page) {
 }
 
 .home-section {
+  scroll-margin-top: var(--space-md);
   margin-top: var(--space-xl);
 }
 
@@ -967,6 +968,49 @@ body:has(.notes-page) {
   list-style: none;
 }
 
+/* ---- previous / next ------------------------------------------------ */
+
+.prev-next {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--rule);
+}
+
+.prev-next-link {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* Stays on the right when it is the only one. */
+.prev-next-link.is-next {
+  grid-column: 2;
+  text-align: right;
+}
+
+.prev-next-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+.prev-next-title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.prev-next-link:hover .prev-next-title {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
 /* Shown when the reader's language has no version of this note yet. */
 .note-untranslated {
   margin: 14px 0 0;
@@ -1012,15 +1056,11 @@ body:has(.notes-page) {
   border-radius: 4px;
 }
 
-/* A clip written as raw HTML in a CMS page sits like an image. */
 .note-body video {
   display: block;
   width: 100%;
-  max-width: 320px;
   height: auto;
-  margin-block: 1.4em;
   border-radius: 4px;
-  background: var(--ink);
 }
 
 /* gatsby-remark-images wraps each image in a sized span and positions the
