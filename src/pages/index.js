@@ -159,7 +159,7 @@ const IndexPage = ({ data, pageContext }) => {
         </section>
       ) : null}
       {work.length > 0 ? (
-        <section className="home-section reveal" style={{ animationDelay: "90ms" }}>
+        <section id="projects" className="home-section reveal" style={{ animationDelay: "90ms" }}>
           <h2 className="home-label">projects</h2>
           <ul className="home-list">
             {work.map((project) => (
@@ -171,7 +171,7 @@ const IndexPage = ({ data, pageContext }) => {
         </section>
       ) : null}
       {posts.length > 0 ? (
-        <section className="home-section reveal" style={{ animationDelay: "120ms" }}>
+        <section id="thoughts" className="home-section reveal" style={{ animationDelay: "120ms" }}>
           <h2 className="home-label">thoughts</h2>
           <ul className="home-list">
             {posts.map((post) => {

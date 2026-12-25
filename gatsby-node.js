@@ -1,5 +1,9 @@
 const path = require("path");
-const { parseFileName } = require("./src/components/note-html.cjs");
+const {
+  parseFileName,
+  groupTranslations,
+  SECTIONS,
+} = require("./src/components/note-html.cjs");
 const {
   loadEbooks,
   loadYogaCopy,
@@ -8,6 +12,7 @@ const {
 } = require("./src/lib/ebooks.cjs");
 const { loadProjects, imageUrl, publishProjects } = require("./src/lib/projects.cjs");
 const { publishPageMedia } = require("./src/lib/page-media.cjs");
+const { neighbours } = require("./src/lib/neighbours.cjs");
 
 const CONTENT = path.join(__dirname, "content");
 
@@ -92,11 +97,21 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
   // Entries ticked Draft in the CMS get no page; the lists skip them too.
   const result = await graphql(`
     query {
-      allMarkdownRemark(filter: { frontmatter: { draft: { ne: true } } }) {
+      allMarkdownRemark(
+        filter: { frontmatter: { draft: { ne: true } } }
+        sort: [{ frontmatter: { date: DESC } }, { fields: { lang: ASC } }]
+      ) {
         nodes {
           fields {
             slug
+            lang
             collection
+            hasBody
+          }
+          frontmatter {
+            title
+            date
+            section
           }
         }
       }
@@ -113,12 +128,22 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
     slugs[fields.collection]?.add(fields.slug);
   }
 
+  // Posts in the order each section's page lists them, for the previous and
+  // next links under a post.
+  const notes = groupTranslations(
+    result.data.allMarkdownRemark.nodes.filter((n) => n.fields.collection === "notes"),
+  ).map((note) => ({ ...note, path: `/notes/${note.slug}/` }));
+  const bySection = Object.fromEntries(
+    SECTIONS.map((section) => [section, notes.filter((n) => n.section === section)]),
+  );
+  const sectionOf = new Map(notes.map((n) => [n.slug, n.section]));
+
   const noteTemplate = path.resolve("src/templates/note.js");
   for (const slug of slugs.notes) {
     createPage({
       path: `/notes/${slug}/`,
       component: noteTemplate,
-      context: { slug },
+      context: { slug, ...neighbours(bySection[sectionOf.get(slug)] || [], slug) },
     });
 
     createRedirect({
@@ -133,6 +158,20 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
     });
   }
 
+  // Pages that a project on the home page links to, in the order it lists
+  // them; those pages get a way back to the list and to each other.
+  const projectPages = loadProjects(CONTENT)
+    .filter((project) => project.placement === "work")
+    .map((project) => ({ ...project, slug: project.href.replace(/^\/|\/$/g, "") }))
+    .filter((project) => slugs.pages.has(project.slug))
+    .map(({ slug, name }) => ({
+      slug,
+      path: `/${slug}/`,
+      titles: { en: name, pt: name },
+      langs: ["en", "pt"],
+    }));
+  const isProject = new Set(projectPages.map((project) => project.slug));
+
   const pageTemplate = path.resolve("src/templates/page.js");
   for (const slug of slugs.pages) {
     if (RESERVED.has(slug)) {
@@ -145,7 +184,11 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
     createPage({
       path: `/${slug}/`,
       component: pageTemplate,
-      context: { slug },
+      context: {
+        slug,
+        isProject: isProject.has(slug),
+        ...neighbours(projectPages, slug),
+      },
     });
   }
 

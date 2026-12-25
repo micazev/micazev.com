@@ -2,6 +2,8 @@ import * as React from "react";
 import { graphql } from "gatsby";
 import {
   LangToggle,
+  NoteBackRow,
+  PrevNext,
   useNotesLang,
   NotesShell,
   copy,
@@ -9,8 +11,10 @@ import {
 import { groupTranslations, noteLang } from "../components/note-html.cjs";
 
 // A standalone page written in the CMS (content/pages/<slug>.<lang>.md),
-// served at /<slug>/. Same reading column and language rules as a note.
-const Page = ({ data }) => {
+// served at /<slug>/. Same reading column and language rules as a note. A
+// page that belongs to a project also links back to the projects list and
+// on to the projects around it.
+const Page = ({ data, pageContext }) => {
   const [lang, setLanguage] = useNotesLang();
   const [page] = groupTranslations(data.allMarkdownRemark.nodes);
   const shown = noteLang(page.langs, lang);
@@ -18,7 +22,13 @@ const Page = ({ data }) => {
   return (
     <NotesShell lang={lang}>
       <article className="note-article reveal">
-        {page.langs.length > 1 ? (
+        {pageContext.isProject ? (
+          <NoteBackRow
+            lang={lang}
+            setLanguage={page.langs.length > 1 ? setLanguage : null}
+            section="projects"
+          />
+        ) : page.langs.length > 1 ? (
           <div className="notes-title-row page-title-row">
             <LangToggle lang={lang} setLanguage={setLanguage} />
           </div>
@@ -35,6 +45,8 @@ const Page = ({ data }) => {
           lang={copy[shown].htmlLang}
           dangerouslySetInnerHTML={{ __html: page.html[shown] }}
         />
+
+        <PrevNext prev={pageContext.prev} next={pageContext.next} lang={lang} />
       </article>
     </NotesShell>
   );

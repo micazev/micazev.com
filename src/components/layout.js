@@ -16,14 +16,18 @@ import { handle, name, contact } from "../data/site";
 
 // .site-bar runs on the same column as the page under it, so the handle,
 // the menu and the footer links line up with the text.
-// /notes/ and /yoga/ still build; they're just not linked from the header,
-// which is down to the handle now that /projects is gone.
+// The menu jumps to the two lists on the home page, from anywhere on the
+// site. /notes/ and /yoga/ still build; they're just not linked here.
 export const Header = () => (
   <header className="site-header">
     <div className="site-bar">
       <Link className="site-handle" to="/" aria-label={`${handle} — ${name}`}>
         {handle}
       </Link>
+      <nav className="site-nav" aria-label="Main">
+        <Link to="/#projects">projects</Link>
+        <Link to="/#thoughts">thoughts</Link>
+      </nav>
     </div>
   </header>
 );
@@ -50,15 +54,22 @@ export const Footer = () => (
 const Layout = ({ children, location }) => {
   const main = React.useRef(null);
   const pathname = location?.pathname;
+  const hash = location?.hash;
+  // Only counts with a hash, so picking the same menu link twice scrolls again.
+  const visit = hash ? location.key : null;
 
   // The shell outlives a route change, and so does the scroll offset of
   // the element carrying it: without this, leaving /notes/ halfway down
   // lands you halfway down the next page. Keyed on the pathname rather
   // than on location, which is a new object on every render and would
-  // pin the content to the top.
+  // pin the content to the top. A link to a list on the home page
+  // (/#projects) lands on that list instead.
   React.useEffect(() => {
-    if (main.current) main.current.scrollTop = 0;
-  }, [pathname]);
+    if (!main.current) return;
+    const target = hash ? document.getElementById(hash.slice(1)) : null;
+    if (target) target.scrollIntoView();
+    else main.current.scrollTop = 0;
+  }, [pathname, hash, visit]);
 
   return (
     <div className="app-shell">
